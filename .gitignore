@@ -1,0 +1,15 @@
+# Chặn thư mục thư viện Node.js
+node_modules/
+backend/node_modules/
+
+# Chặn môi trường ảo Python và bộ nhớ đệm
+.venv/
+__pycache__/
+*.pyc
+
+# Chặn file chứa API key bí mật
+.env
+.env.local
+
+# Chặn các file rác của hệ thống (nếu có)
+.DS_Store

@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "jsx": "react-jsx",            // Quan trọng để code TSX không bị báo lỗi đỏ
+    "moduleResolution": "node",     // Giúp VS Code tìm file/thư viện nhanh hơn
+    "skipLibCheck": true,          // Bỏ qua kiểm tra kiểu trong node_modules (Tăng tốc cực nhanh)
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]             // Nếu bạn dùng Alias (như @/components)
+    }
+  },
+  "include": ["src"],              // Chỉ quét code trong thư mục src để giảm tải
+  "exclude": ["node_modules", "dist"] // Tuyệt đối không quét các thư mục này
+}

@@ -1,0 +1,140 @@
+<mxfile host="app.diagrams.net" modified="2026-06-15T09:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="smart-farm-erd" name="Smart Farm ERD">
+    <mxGraphModel dx="2200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="&lt;b&gt;SMART FARM DATABASE ERD&lt;/b&gt;&lt;div&gt;Generated from schema.sql for draw.io&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="460" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="group-user" value="USER / ZONE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#66bb6a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="600" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="group-device" value="DEVICE / SENSOR / CHANNEL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#42a5f5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="60" width="900" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="group-auto" value="AUTOMATION / ALERT / LOG" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ffa726;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="60" width="1220" height="720" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user" value="&lt;b&gt;user&lt;/b&gt;&lt;hr/&gt;PK user_id&lt;br/&gt;email (UQ)&lt;br/&gt;user_name&lt;br/&gt;password_hash&lt;br/&gt;user_type&lt;br/&gt;last_login_at&lt;br/&gt;created_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2e7d32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="110" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="plant_type" value="&lt;b&gt;plant_type&lt;/b&gt;&lt;hr/&gt;PK plant_type_id&lt;br/&gt;name&lt;br/&gt;description&lt;br/&gt;min_temp / max_temp&lt;br/&gt;min_soil / max_soil&lt;br/&gt;min_humidity / max_humidity&lt;br/&gt;min_light / max_light" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2e7d32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="330" width="240" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="zone" value="&lt;b&gt;zone&lt;/b&gt;&lt;hr/&gt;PK zone_id&lt;br/&gt;name&lt;br/&gt;description&lt;br/&gt;area_size&lt;br/&gt;number_of_device&lt;br/&gt;number_of_plant&lt;br/&gt;created_at&lt;br/&gt;FK plant_type_id&lt;br/&gt;FK created_by" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2e7d32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="110" width="240" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_permission" value="&lt;b&gt;zone_permission&lt;/b&gt;&lt;hr/&gt;PK permission_id&lt;br/&gt;FK zone_id&lt;br/&gt;FK user_id&lt;br/&gt;assigned_at&lt;br/&gt;FK assigned_by&lt;br/&gt;UQ(zone_id, user_id)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2e7d32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="380" width="240" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="device_type" value="&lt;b&gt;device_type&lt;/b&gt;&lt;hr/&gt;PK device_type_id&lt;br/&gt;name&lt;br/&gt;code (UQ)&lt;br/&gt;category&lt;br/&gt;protocol&lt;br/&gt;description" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="110" width="250" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="device_type_command" value="&lt;b&gt;device_type_command&lt;/b&gt;&lt;hr/&gt;PK device_type_command_id&lt;br/&gt;FK device_type_id&lt;br/&gt;command_key&lt;br/&gt;display_name&lt;br/&gt;payload_on&lt;br/&gt;payload_off&lt;br/&gt;payload_template&lt;br/&gt;UQ(device_type_id, command_key)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="320" width="250" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_metric" value="&lt;b&gt;sensor_metric&lt;/b&gt;&lt;hr/&gt;PK sensor_metric_id&lt;br/&gt;FK device_type_id&lt;br/&gt;metric_key&lt;br/&gt;display_name&lt;br/&gt;unit&lt;br/&gt;min_value&lt;br/&gt;max_value&lt;br/&gt;UQ(device_type_id, metric_key)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="570" width="250" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="device" value="&lt;b&gt;device&lt;/b&gt;&lt;hr/&gt;PK device_id&lt;br/&gt;FK zone_id&lt;br/&gt;FK device_type_id&lt;br/&gt;name&lt;br/&gt;serial_number&lt;br/&gt;connection_status&lt;br/&gt;last_seen_at&lt;br/&gt;is_active&lt;br/&gt;created_at / updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="110" width="250" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_device" value="&lt;b&gt;sensor_device&lt;/b&gt;&lt;hr/&gt;PK/FK device_id&lt;br/&gt;read_interval_sec" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="380" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="control_device" value="&lt;b&gt;control_device&lt;/b&gt;&lt;hr/&gt;PK/FK device_id&lt;br/&gt;control_channel&lt;br/&gt;control_params (JSON)&lt;br/&gt;current_state&lt;br/&gt;manual_override_until" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="520" width="250" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="channel_assignment" value="&lt;b&gt;channel_assignment&lt;/b&gt;&lt;hr/&gt;PK assignment_id&lt;br/&gt;FK device_id&lt;br/&gt;FK sensor_metric_id&lt;br/&gt;channel_number&lt;br/&gt;adafruit_feed_key&lt;br/&gt;adafruit_topic&lt;br/&gt;is_active&lt;br/&gt;created_at&lt;br/&gt;UQ(device_id, channel_number)&lt;br/&gt;UQ(device_id, sensor_metric_id)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="110" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_latest_value" value="&lt;b&gt;sensor_latest_value&lt;/b&gt;&lt;hr/&gt;PK (device_id, sensor_metric_id)&lt;br/&gt;FK assignment_id&lt;br/&gt;raw_value&lt;br/&gt;latest_value&lt;br/&gt;recorded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="400" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor_data" value="&lt;b&gt;sensor_data&lt;/b&gt;&lt;hr/&gt;PK data_id&lt;br/&gt;FK device_id&lt;br/&gt;FK sensor_metric_id&lt;br/&gt;FK assignment_id&lt;br/&gt;raw_value&lt;br/&gt;value&lt;br/&gt;recorded_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1565c0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="610" width="240" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="action" value="&lt;b&gt;action&lt;/b&gt;&lt;hr/&gt;PK action_id&lt;br/&gt;action_type&lt;br/&gt;FK target_device_id&lt;br/&gt;FK device_type_command_id&lt;br/&gt;name&lt;br/&gt;FK created_by&lt;br/&gt;created_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="110" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="action_notify" value="&lt;b&gt;action_notify&lt;/b&gt;&lt;hr/&gt;PK/FK action_id&lt;br/&gt;message&lt;br/&gt;notify_level" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="330" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="action_set_value" value="&lt;b&gt;action_set_value&lt;/b&gt;&lt;hr/&gt;PK/FK action_id&lt;br/&gt;brightness&lt;br/&gt;color_hex&lt;br/&gt;lcd_text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="470" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="action_control" value="&lt;b&gt;action_control&lt;/b&gt;&lt;hr/&gt;PK/FK action_id&lt;br/&gt;duration_minute&lt;br/&gt;FK target_device_id&lt;br/&gt;FK device_type_command_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="620" width="240" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" value="&lt;b&gt;schedule&lt;/b&gt;&lt;hr/&gt;PK schedule_id&lt;br/&gt;FK zone_id&lt;br/&gt;FK device_id&lt;br/&gt;name&lt;br/&gt;repeat_type&lt;br/&gt;repeat_day (JSON)&lt;br/&gt;specific_day&lt;br/&gt;start_time / end_time&lt;br/&gt;status&lt;br/&gt;created_at / updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1900" y="110" width="250" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule_action" value="&lt;b&gt;schedule_action&lt;/b&gt;&lt;hr/&gt;PK/FK schedule_id&lt;br/&gt;PK/FK action_id&lt;br/&gt;action_order" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1900" y="380" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="threshold_rule" value="&lt;b&gt;threshold_rule&lt;/b&gt;&lt;hr/&gt;PK threshold_id&lt;br/&gt;FK zone_id&lt;br/&gt;FK sensor_device_id&lt;br/&gt;FK sensor_metric_id&lt;br/&gt;name&lt;br/&gt;threshold_up / threshold_down&lt;br/&gt;alert_level&lt;br/&gt;status&lt;br/&gt;cooldown_sec&lt;br/&gt;last_trigger_at&lt;br/&gt;FK current_alert_id&lt;br/&gt;FK created_by" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1900" y="530" width="250" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="threshold_action" value="&lt;b&gt;threshold_action&lt;/b&gt;&lt;hr/&gt;PK/FK threshold_id&lt;br/&gt;PK/FK action_id&lt;br/&gt;action_order&lt;br/&gt;trigger_on" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="2210" y="250" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="alert" value="&lt;b&gt;alert&lt;/b&gt;&lt;hr/&gt;PK alert_id&lt;br/&gt;FK threshold_rule_id&lt;br/&gt;sensor_value&lt;br/&gt;violated_bound&lt;br/&gt;alert_level&lt;br/&gt;status&lt;br/&gt;view_at&lt;br/&gt;resolved_at&lt;br/&gt;FK resolved_by&lt;br/&gt;triggered_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="2210" y="420" width="240" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="activity_log" value="&lt;b&gt;activity_log&lt;/b&gt;&lt;hr/&gt;PK activity_log_id&lt;br/&gt;category&lt;br/&gt;action_key&lt;br/&gt;entity_type / entity_id&lt;br/&gt;entity_name&lt;br/&gt;description&lt;br/&gt;status&lt;br/&gt;user_id, zone_id, device_id&lt;br/&gt;alert_id, threshold_id, schedule_id&lt;br/&gt;metadata (JSON)&lt;br/&gt;created_at&lt;br/&gt;&lt;i&gt;Logical refs only, no FK constraints&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="2210" y="90" width="260" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="zone" target="plant_type"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="zone" target="user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="zone_permission" target="zone"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="zone_permission" target="user"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="device_type_command" target="device_type"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_metric" target="device_type"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="device" target="zone"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="device" target="device_type"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERone;" edge="1" parent="1" source="sensor_device" target="device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERone;" edge="1" parent="1" source="control_device" target="device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="channel_assignment" target="sensor_device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="channel_assignment" target="sensor_metric"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_latest_value" target="sensor_device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_latest_value" target="sensor_metric"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_latest_value" target="channel_assignment"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_data" target="sensor_device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_data" target="sensor_metric"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="sensor_data" target="channel_assignment"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="action" target="control_device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="action" target="device_type_command"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="action" target="user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERone;" edge="1" parent="1" source="action_notify" target="action"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERone;" edge="1" parent="1" source="action_set_value" target="action"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERone;" edge="1" parent="1" source="action_control" target="action"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="action_control" target="control_device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="action_control" target="device_type_command"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="schedule" target="zone"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="schedule" target="device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="schedule_action" target="schedule"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="schedule_action" target="action"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="threshold_rule" target="zone"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="threshold_rule" target="sensor_device"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="threshold_rule" target="sensor_metric"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="threshold_rule" target="user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;dashed=1;" edge="1" parent="1" source="threshold_rule" target="alert"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="alert" target="threshold_rule"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="alert" target="user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="threshold_action" target="threshold_rule"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmany;endArrow=ERone;" edge="1" parent="1" source="threshold_action" target="action"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
